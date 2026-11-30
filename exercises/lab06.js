@@ -33,9 +33,19 @@ $(document).keydown(function (event) {
 
 $(document).mousemove(function (event) {
   if (following === true) {
+    const $scene = $("#scene");
+    const sceneOffset = $scene.offset();
+    const creatureSize = $("#creature").outerWidth();
+    const borderLeft = parseFloat($scene.css("border-left-width"));
+    const borderTop = parseFloat($scene.css("border-top-width"));
+    const maxLeft = $scene.innerWidth() - creatureSize;
+    const maxTop = $scene.innerHeight() - creatureSize;
+    const left = event.pageX - sceneOffset.left - borderLeft - creatureSize / 2;
+    const top = event.pageY - sceneOffset.top - borderTop - creatureSize / 2;
+
     $("#creature").css({
-      left: event.pageX - $("#scene").offset().left + 30,
-      top: event.pageY - $("#scene").offset().top + 30
+      left: Math.max(0, Math.min(left, maxLeft)),
+      top: Math.max(0, Math.min(top, maxTop))
     });
   }
 });

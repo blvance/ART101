@@ -10,7 +10,6 @@ let buttonCreature = {
 $("#needy-button").click(function () {
     count = count + 1;
 
-    let arrayPosition = count - 1;
     let currentMood = buttonCreature.moods[
         Math.floor(Math.random() * buttonCreature.moods.length)
     ];
@@ -22,8 +21,4 @@ $("#needy-button").click(function () {
     message = message + "<p>My favorite food is " + buttonCreature.favoriteFood + ".</p>";
 
     $("#output").html(message);
-
-    console.log(count);
-    console.log(arrayPosition);
-    console.log(currentMood);
 });

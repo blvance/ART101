@@ -1,6 +1,6 @@
-let environmentTitle = "The Listening Ridge";
+const environmentTitle = "The Listening Ridge";
 
-let environmentElements = [
+const environmentElements = [
     "mist",
     "pine trunks",
     "moonlit trail",
@@ -9,7 +9,7 @@ let environmentElements = [
     "distant owl calls"
 ];
 
-let mainEntity = {
+const mainEntity = {
     name: "The Lantern",
     type: "forest signal",
     mood: "watchful",
@@ -31,13 +31,9 @@ $("#show-title").click(function () {
 });
 
 $("#show-elements").click(function () {
-    let list = "<h2>Forest elements</h2><ul>";
-
-    for (let i = 0; i < environmentElements.length; i++) {
-        list = list + "<li>" + environmentElements[i] + "</li>";
-    }
-
-    list = list + "</ul>";
+    const list = "<h2>Forest elements</h2><ul>" +
+        environmentElements.map((element) => "<li>" + element + "</li>").join("") +
+        "</ul>";
     showEnvironmentOutput(list);
 });
 

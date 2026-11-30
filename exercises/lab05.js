@@ -1,7 +1,7 @@
-function askNumber(whatNumber) {
-    let userNumber = prompt("Guess 1-10?");
+function askNumber(targetNumber) {
+    const userNumber = Number(prompt("Guess 1-10?"));
 
-    if (userNumber == whatNumber) {
+    if (userNumber === targetNumber) {
         $("#output").html("You got it!");
     }
     else {
